@@ -22,7 +22,7 @@ export const getPharmacies = createAsyncThunk("users/getPharmacies", async (_, {
 
 export const addUser = createAsyncThunk("users/addUser", async (userData, { rejectWithValue }) => {
   try {
-    return await api.post("/auth/register", userData);
+    return await api.post("/users", userData);
   } catch (err) {
     return rejectWithValue(err.response?.data?.message || "Failed to create user");
   }
