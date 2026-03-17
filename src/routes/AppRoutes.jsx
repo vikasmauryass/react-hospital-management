@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import DashboardLayout from "../Layouts/DashboardLayout";
 import ProtectedRoute from "../components/ProtectedRoute";
+import Doctors from "../pages/Doctors/doctors";
 import Login from "../pages/Login";
 import DashboardHome from "../pages/dashboard/DashboardHome";
 import Permissions from "../pages/permissions/Permissions";
@@ -70,10 +71,18 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/doctor"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Doctors />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
       </Routes>
-
-    </BrowserRouter>
+    </BrowserRouter >
   );
 }
 
