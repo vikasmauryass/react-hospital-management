@@ -8,6 +8,7 @@ import DashboardHome from "../pages/dashboard/DashboardHome";
 import Permissions from "../pages/permissions/Permissions";
 import Pharmacy from "../pages/pharmacy/pharmacy";
 import Roles from "../pages/roles/Roles";
+import Supplier from "../pages/supplier/Supplier";
 import Users from "../pages/users/Users";
 
 function AppRoutes() {
@@ -17,7 +18,7 @@ function AppRoutes() {
       <Routes>
 
         <Route path="/" element={<Login />} />
-
+        <Route path="/login" element={<Login />} />
         <Route
           path="/dashboard"
           element={
@@ -67,6 +68,16 @@ function AppRoutes() {
             <ProtectedRoute>
               <DashboardLayout>
                 <Pharmacy />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/supplier"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Supplier />
               </DashboardLayout>
             </ProtectedRoute>
           }
